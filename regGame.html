@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,7 +14,7 @@
         </div>
 
         <nav class="navbar">
-            <a href="index.html" class="btn-log" style="font-size:18px; padding:12px 28px;">← Voltar</a>
+            <a href="index.html" class="btn-log" style="font-size:18px; padding:12px 28px;">← Back</a>
         </nav>
     </header>
 
@@ -24,38 +24,38 @@
             
             <form id="gameForm" onsubmit="submitGame(event)">
                 <div style="margin-bottom:20px;">
-                    <label for="userName" style="display:block; color:#8899a6; margin-bottom:5px; font-size:14px;">Seu Nome:</label>
-                    <input type="text" id="userName" name="userName" maxlength="100" placeholder="Ex: João" required style="width:100%; padding:10px 14px; background:#0d1117; border:1px solid #2a323a; border-radius:8px; color:#e8e8e8; font-size:14px; outline:none; transition:0.2s;">
-                    <small style="color:#6a7a8a; font-size:12px;">Máximo 100 caracteres</small>
+                    <label for="userName" style="display:block; color:#8899a6; margin-bottom:5px; font-size:14px;">Your Name:</label>
+                    <input type="text" id="userName" name="userName" maxlength="30" placeholder="Ex: John" required style="width:100%; padding:10px 14px; background:#0d1117; border:1px solid #2a323a; border-radius:8px; color:#e8e8e8; font-size:14px; outline:none; transition:0.2s;">
+                    <small style="color:#6a7a8a; font-size:12px;">Maximum 30 characters</small>
                 </div>
 
                 <div style="margin-bottom:20px;">
-                    <label for="gameName" style="display:block; color:#8899a6; margin-bottom:5px; font-size:14px;">Nome do Jogo:</label>
-                    <input type="text" id="gameName" name="gameName" maxlength="30" placeholder="Ex: Elden Ring" required style="width:100%; padding:10px 14px; background:#0d1117; border:1px solid #2a323a; border-radius:8px; color:#e8e8e8; font-size:14px; outline:none; transition:0.2s;">
-                    <small style="color:#6a7a8a; font-size:12px;">Máximo 30 caracteres</small>
+                    <label for="gameName" style="display:block; color:#8899a6; margin-bottom:5px; font-size:14px;">Game Title:</label>
+                    <input type="text" id="gameName" name="gameName" maxlength="50" placeholder="Ex: Elden Ring" required style="width:100%; padding:10px 14px; background:#0d1117; border:1px solid #2a323a; border-radius:8px; color:#e8e8e8; font-size:14px; outline:none; transition:0.2s;">
+                    <small style="color:#6a7a8a; font-size:12px;">Maximum 50 characters</small>
                 </div>
 
                 <div style="margin-bottom:20px;">
-                    <label style="display:block; color:#8899a6; margin-bottom:5px; font-size:14px;">Capa do Jogo:</label>
+                    <label style="display:block; color:#8899a6; margin-bottom:5px; font-size:14px;">Game Cover:</label>
                     <div id="dropZone" class="drop-zone">
-                        <span class="drop-zone-text">Arrasta uma imagem aqui ou clica para selecionar</span>
+                        <span class="drop-zone-text">Drag an image here or click to select</span>
                         <input type="file" id="gameImage" accept="image/*" style="display:none;">
                     </div>
                 </div>
 
                 <div style="margin-bottom:20px;">
-                    <label for="genre" style="display:block; color:#8899a6; margin-bottom:5px; font-size:14px;">Gênero:</label>
-                    <input type="text" id="genre" name="genre" placeholder="Ex: RPG, Ação, Aventura" style="width:100%; padding:10px 14px; background:#0d1117; border:1px solid #2a323a; border-radius:8px; color:#e8e8e8; font-size:14px; outline:none; transition:0.2s;">
+                    <label for="genre" style="display:block; color:#8899a6; margin-bottom:5px; font-size:14px;">Genre:</label>
+                    <input type="text" id="genre" name="genre" placeholder="Ex: RPG, Action, Adventure" style="width:100%; padding:10px 14px; background:#0d1117; border:1px solid #2a323a; border-radius:8px; color:#e8e8e8; font-size:14px; outline:none; transition:0.2s;">
                 </div>
 
                 <div style="margin-bottom:20px;">
                     <label for="tags" style="display:block; color:#8899a6; margin-bottom:5px; font-size:14px;">Tags:</label>
-                    <input type="text" id="tags" name="tags" placeholder="Ex: difícil, mundo aberto, fantasia" style="width:100%; padding:10px 14px; background:#0d1117; border:1px solid #2a323a; border-radius:8px; color:#e8e8e8; font-size:14px; outline:none; transition:0.2s;">
-                    <small style="color:#6a7a8a; font-size:12px;">Separe as tags por vírgula</small>
+                    <input type="text" id="tags" name="tags" placeholder="Ex: hard, open world, fantasy" style="width:100%; padding:10px 14px; background:#0d1117; border:1px solid #2a323a; border-radius:8px; color:#e8e8e8; font-size:14px; outline:none; transition:0.2s;">
+                    <small style="color:#6a7a8a; font-size:12px;">Separate tags with commas</small>
                 </div>
 
                 <div style="margin-bottom:20px;">
-                    <label style="display:block; color:#8899a6; margin-bottom:5px; font-size:14px;">Avaliação:</label>
+                    <label style="display:block; color:#8899a6; margin-bottom:5px; font-size:14px;">Rating:</label>
                     <div class="star-rating" style="display:flex; gap:8px; font-size:32px; cursor:pointer;">
                         <span class="star" data-value="1" style="color:#2a323a; transition:0.2s;">☆</span>
                         <span class="star" data-value="2" style="color:#2a323a; transition:0.2s;">☆</span>
@@ -64,24 +64,24 @@
                         <span class="star" data-value="5" style="color:#2a323a; transition:0.2s;">☆</span>
                     </div>
                     <input type="hidden" id="rating" name="rating" value="0" required>
-                    <small id="ratingText" style="color:#6a7a8a; font-size:12px;">Selecione uma nota</small>
+                    <small id="ratingText" style="color:#6a7a8a; font-size:12px;">Select a rating</small>
                 </div>
 
                 <div style="margin-bottom:20px;">
-                    <label for="review" style="display:block; color:#8899a6; margin-bottom:5px; font-size:14px;">Sua Análise:</label>
-                    <textarea id="review" name="review" rows="5" placeholder="Escreva sua análise aqui..." style="width:100%; padding:10px 14px; background:#0d1117; border:1px solid #2a323a; border-radius:8px; color:#e8e8e8; font-size:14px; outline:none; transition:0.2s; resize:vertical; font-family:inherit;"></textarea>
+                    <label for="review" style="display:block; color:#8899a6; margin-bottom:5px; font-size:14px;">Your Review:</label>
+                    <textarea id="review" name="review" rows="5" placeholder="Write your review here..." style="width:100%; padding:10px 14px; background:#0d1117; border:1px solid #2a323a; border-radius:8px; color:#e8e8e8; font-size:14px; outline:none; transition:0.2s; resize:vertical; font-family:inherit;"></textarea>
                 </div>
 
                 <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                    <a href="index.html" style="background:#2a323a; color:#e8e8e8; text-decoration:none; padding:12px 24px; border-radius:20px; font-size:14px; transition:0.2s; border:none; cursor:pointer; display:inline-block;">← Voltar</a>
-                    <button type="submit" style="background:linear-gradient(135deg,#f5c842,#f59e42); color:#14181c; border:none; padding:12px 24px; border-radius:20px; font-size:14px; font-weight:600; cursor:pointer; transition:0.2s;">Enviar Análise</button>
+                    <a href="index.html" style="background:#2a323a; color:#e8e8e8; text-decoration:none; padding:12px 24px; border-radius:20px; font-size:14px; transition:0.2s; border:none; cursor:pointer; display:inline-block;">← Back</a>
+                    <button type="submit" style="background:linear-gradient(135deg,#f5c842,#f59e42); color:#14181c; border:none; padding:12px 24px; border-radius:20px; font-size:14px; font-weight:600; cursor:pointer; transition:0.2s;">Submit Review</button>
                 </div>
             </form>
         </section>
     </main>
 
     <div class="footer-bottom">
-        <p>&copy; 2026 GameBoxd. Todos os direitos reservados.</p>
+        <p>&copy; 2026 GameBoxd. All rights reserved.</p>
     </div>
 
     <script>
@@ -126,7 +126,7 @@
 
             function handleImage(file) {
                 if (!file.type.startsWith('image/')) {
-                    alert('Por favor, envie apenas arquivos de imagem!');
+                    alert('Please upload image files only!');
                     return;
                 }
 
@@ -137,7 +137,7 @@
                     
                     dropZone.innerHTML = `
                         <div class="thumb-preview" style="background-image: url('${base64Image}')"></div>
-                        <span class="drop-zone-text" style="position:absolute; bottom:10px; background:rgba(0,0,0,0.7); padding:4px 10px; border-radius:10px; font-size:12px;">Clique para trocar a imagem</span>
+                        <span class="drop-zone-text" style="position:absolute; bottom:10px; background:rgba(0,0,0,0.7); padding:4px 10px; border-radius:10px; font-size:12px;">Click to change image</span>
                     `;
                 };
             }
@@ -157,8 +157,8 @@
                         }
                     });
 
-                    const labels = ['', '⭐ - 1 estrela', '⭐⭐ - 2 estrelas', '⭐⭐⭐ - 3 estrelas', '⭐⭐⭐⭐ - 4 estrelas', '⭐⭐⭐⭐⭐ - 5 estrelas'];
-                    ratingText.textContent = labels[value] || 'Selecione uma nota';
+                    const labels = ['', '⭐ - 1 star', '⭐⭐ - 2 stars', '⭐⭐⭐ - 3 stars', '⭐⭐⭐⭐ - 4 stars', '⭐⭐⭐⭐⭐⭐ - 5 stars'];
+                    ratingText.textContent = labels[value] || 'Select a rating';
                 });
 
                 star.addEventListener('mouseenter', function() {
@@ -178,7 +178,7 @@
                             s.textContent = '★';
                         } else {
                             s.style.color = '#2a323a';
-                            s.textContent = 'textConten' in s ? '☆' : '☆';
+                            s.textContent = '☆';
                         }
                     });
                 });
@@ -196,17 +196,17 @@
             const review = document.getElementById('review').value.trim();
 
             if (userName === '') {
-                alert('Por favor, digite seu nome!');
+                alert('Please enter your name!');
                 return;
             }
 
             if (gameName === '') {
-                alert('Por favor, digite o nome do jogo!');
+                alert('Please enter the game title!');
                 return;
             }
 
             if (rating === 0) {
-                alert('Por favor, selecione uma nota!');
+                alert('Please select a rating!');
                 return;
             }
 
@@ -225,7 +225,7 @@
             games.push(newGame);
             localStorage.setItem('games', JSON.stringify(games));
 
-            alert('Análise enviada com sucesso!');
+            alert('Review submitted successfully!');
             window.location.href = 'index.html';
         }
     </script>
