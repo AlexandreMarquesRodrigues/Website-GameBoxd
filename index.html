@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameBoxd</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="title">
+            <h1>🕹️ GameBoxd</h1>
+            <p>Share your gaming experiences here!</p>
+        </div>
+
+        <nav class="navbar">
+            <a href="regGame.html" class="btn-log">+ Log</a>
+        </nav>
+    </header>
+
+    <main>
+    <section class="categoria">
+    <h3>Recent Logs</h3>
+    <div id="logsContainer" class="logs-grid"></div>
+    </section>
+
+    <section class="categoria">
+        <h3>Popular Games</h3>
+
+        <a href="#" onclick="openModal('Cuphead', 'https://upload.wikimedia.org/wikipedia/pt/c/c1/Cuphead_capa.png')">
+            <img src="https://upload.wikimedia.org/wikipedia/pt/c/c1/Cuphead_capa.png" alt="Cuphead">
+            <h3>Cuphead</h3>
+        </a>
+
+        <a href="#" onclick="openModal('EA FC 26', 'https://imgproxy.eneba.games/QwZq5bXWGFOQtIVlRGCPVR27D8StxbW5nkGj8gBTYgM/rs:fit:300/ar:1/czM6Ly9wcm9kdWN0/cy5lbmViYS5nYW1l/cy9wcm9kdWN0cy9s/dl9fdHVGQklzanky/M1pzYnlBZGNUcnZQ/cFdWbzVZNlFVSlVF/X3RKMGtnLmpwZw')">
+            <img src="https://imgproxy.eneba.games/QwZq5bXWGFOQtIVlRGCPVR27D8StxbW5nkGj8gBTYgM/rs:fit:300/ar:1/czM6Ly9wcm9kdWN0/cy5lbmViYS5nYW1l/cy9wcm9kdWN0cy9s/dl9fdHVGQklzanky/M1pzYnlBZGNUcnZQ/cFdWbzVZNlFVSlVF/X3RKMGtnLmpwZw" alt="EA FC 26">
+            <h3>EA FC 26</h3>
+        </a>
+
+        <a href="#" onclick="openModal('Sonic Racing: CrossWorlds', 'https://store-images.s-microsoft.com/image/apps.62971.13671516808303266.318dde91-cd39-4eda-8165-ab8a3f574ec0.cd9fae11-f354-4757-b491-f367ee83d491')">
+            <img src="https://store-images.s-microsoft.com/image/apps.62971.13671516808303266.318dde91-cd39-4eda-8165-ab8a3f574ec0.cd9fae11-f354-4757-b491-f367ee83d491" alt="Sonic Racing: CrossWorlds">
+            <h3>Sonic Racing: CrossWorlds</h3>
+        </a>
+
+        <a href="#" onclick="openModal('Fortnite', 'https://m.media-amazon.com/images/M/MV5BMTZlMmIxM2EtN2Y4Zi00M2ZhLTk3NzgtNjJmZTU0MTQ3YjcwXkEyXkFqcGc@._V1_.jpg')">
+            <img src="https://m.media-amazon.com/images/M/MV5BMTZlMmIxM2EtN2Y4Zi00M2ZhLTk3NzgtNjJmZTU0MTQ3YjcwXkEyXkFqcGc@._V1_.jpg" alt="Fortnite">
+            <h3>Fortnite</h3>
+        </a>
+
+        <a href="#" onclick="openModal('VALORANT', 'https://store-images.s-microsoft.com/image/apps.21507.13663857844271189.4c1de202-3961-4c40-a0aa-7f4f1388775a.20ed7782-0eda-4f9d-b421-4cc47492edc6')">
+            <img src="https://store-images.s-microsoft.com/image/apps.21507.13663857844271189.4c1de202-3961-4c40-a0aa-7f4f1388775a.20ed7782-0eda-4f9d-b421-4cc47492edc6" alt="VALORANT">
+            <h3>VALORANT</h3>
+        </a>
+
+        <a href="#" onclick="openModal('Counter Strike 2', 'https://cdn2.steamgriddb.com/grid/0662aa1719017e0efa5fa8daf0880c6e.png')">
+            <img src="https://cdn2.steamgriddb.com/grid/0662aa1719017e0efa5fa8daf0880c6e.png" alt="Counter Strike 2">
+            <h3>Counter Strike 2</h3>
+        </a>
+        
+        <a href="#" onclick="openModal('eFootball', 'https://cdn2.steamgriddb.com/grid/93140951bee99437c8a2fe45ed2709fe.jpg')">
+            <img src="https://cdn2.steamgriddb.com/grid/93140951bee99437c8a2fe45ed2709fe.jpg" alt="eFootball">
+            <h3>eFootball</h3>
+        </a>
+    </section>
+    </main>
+
+    <div id="gameModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-bottom">
+            <p>&copy; 2026 GameBoxd. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        let games = JSON.parse(localStorage.getItem('games')) || [];
+
+        function saveGames() {
+            localStorage.setItem('games', JSON.stringify(games));
+        }
+
+        function renderLogs() {
+            const container = document.getElementById('logsContainer');
+            if (!container) return;
+            
+            const validGames = games.filter(game => game && game.gameName && game.gameName.trim() !== "");
+
+            if (validGames.length === 0) {
+                container.innerHTML = '<p class="no-logs">No logs registered yet. Click + Log to add one!</p>';
+                return;
+            }
+            
+            container.innerHTML = validGames.map((game, index) => {
+                const gName = game.gameName;
+                const uName = game.userName || 'Anonymous';
+                const rating = game.rating || 0;
+                const imgUrl = game.image || 'https://via.placeholder.com/120x160/1a1f24/8899a6?text=🎮';
+
+                return `
+                    <a href="#" onclick="openModal('${gName.replace(/'/g, "\\'")}', '${imgUrl}', ${index})">
+                        <img src="${imgUrl}" alt="${gName}">
+                        <h3>${gName}</h3>
+                        <p><strong>${uName}</strong></p>
+                        <p>${'⭐'.repeat(rating)}${rating < 5 ? '☆'.repeat(5 - rating) : ''}</p>
+                    </a>
+                `;
+            }).join('');
+        }
+
+        function openModal(gameName, imageUrl, index) {
+            const modal = document.getElementById('gameModal');
+            const body = document.getElementById('modalBody');
+            
+            let gameData = null;
+            if (index !== undefined && games[index]) {
+                gameData = games[index];
+            }
+
+            if (gameData) {
+                body.innerHTML = `
+                    <div class="modal-game-detail">
+                        <img src="${gameData.image || 'https://via.placeholder.com/200x300/1a1f24/8899a6?text=🎮'}" class="modal-game-image" alt="${gameData.gameName}">
+                        <div class="modal-game-info">
+                            <h2 class="modal-game-title">${gameData.gameName}</h2>
+                            <p class="modal-game-user"><strong>${gameData.userName}</strong></p>
+                            <p class="modal-game-rating">${'⭐'.repeat(gameData.rating)}</p>
+                            ${gameData.genre ? `<p class="modal-game-genre"><strong>Genre:</strong> ${gameData.genre}</p>` : ''}
+                            ${gameData.tags ? `<p class="modal-game-tags"><strong>Tags:</strong> ${gameData.tags}</p>` : ''}
+                            ${gameData.review ? `<div class="modal-game-review"><p>${gameData.review}</p></div>` : ''}
+                            <div class="modal-actions">
+                                <button onclick="closeModal()" class="btn-back">← Back</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                body.innerHTML = `
+                    <div class="modal-game-detail">
+                        <img src="${imageUrl || 'https://via.placeholder.com/200x300/1a1f24/8899a6?text=🎮'}" class="modal-game-image" alt="${gameName}">
+                        <div class="modal-game-info">
+                            <h2 class="modal-game-title">${gameName}</h2>
+                            <p class="modal-game-user"><strong>Rate this game</strong></p>
+                            <div class="modal-rating-section">
+                                <label>Your rating:</label>
+                                <div class="star-rating-modal">
+                                    <span onclick="setModalRating(1)">☆</span>
+                                    <span onclick="setModalRating(2)">☆</span>
+                                    <span onclick="setModalRating(3)">☆</span>
+                                    <span onclick="setModalRating(4)">☆</span>
+                                    <span onclick="setModalRating(5)">☆</span>
+                                </div>
+                                <input type="hidden" id="modalRating" value="0">
+                            </div>
+                            <div class="modal-review-section">
+                                <label>Your review:</label>
+                                <textarea id="modalReview" rows="3" placeholder="Write your review here..."></textarea>
+                            </div>
+                            <div class="modal-actions">
+                                <button onclick="closeModal()" class="btn-back">← Back</button>
+                                <button onclick="submitModalReview('${gameName}', '${imageUrl || ''}')" class="btn-submit">Submit Review</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            modal.style.display = 'flex';
+        }
+
+        let modalRatingValue = 0;
+
+        function setModalRating(value) {
+            modalRatingValue = value;
+            document.getElementById('modalRating').value = value;
+            const stars = document.querySelectorAll('.star-rating-modal span');
+            stars.forEach((star, index) => {
+                star.style.color = index < value ? '#f5c842' : '#2a323a';
+                star.textContent = index < value ? '★' : '☆';
+            });
+        }
+
+        function submitModalReview(gameName, imageUrl) {
+            const rating = parseInt(document.getElementById('modalRating').value);
+            const review = document.getElementById('modalReview').value;
+            
+            if (rating === 0) {
+                alert('Please select a rating!');
+                return;
+            }
+
+            const userName = prompt('Your name (max 10 characters):', 'Anonymous');
+            if (!userName) return;
+            if (userName.length > 10) {
+                alert('Name too long! Maximum 10 characters.');
+                return;
+            }
+
+            const newGame = {
+                userName: userName,
+                gameName: gameName,
+                genre: '',
+                tags: '',
+                rating: rating,
+                review: review,
+                image: imageUrl
+            };
+
+            games.push(newGame);
+            saveGames();
+            renderLogs();
+            closeModal();
+            updateStats();
+        }
+
+        function closeModal() {
+            document.getElementById('gameModal').style.display = 'none';
+        }
+
+        function updateStats() {
+            const stats = document.getElementById('statsList');
+            if (!stats) return;
+            const totalGames = games.length;
+            const totalRatings = games.reduce((sum, g) => sum + g.rating, 0);
+            const avgRating = totalGames > 0 ? (totalRatings / totalGames).toFixed(1) : 0;
+            const uniqueUsers = new Set(games.map(g => g.userName)).size;
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            renderLogs();
+            updateStats();
+
+            window.onclick = function(event) {
+                const modal = document.getElementById('gameModal');
+                if (event.target === modal) {
+                    closeModal();
+                }
+            };
+        });
+    </script>
+</body>
+</html>

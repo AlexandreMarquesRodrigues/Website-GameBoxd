@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameBoxd - Register Log</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="title">
+            <h1>🕹️ GameBoxd</h1>
+            <p>Share your gaming experiences here!</p>
+        </div>
+
+        <nav class="navbar">
+            <a href="index.html" class="btn-log" style="font-size:18px; padding:12px 28px;">← Voltar</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="categoria" style="max-width:600px; margin:0 auto 30px;">
+            <h3>📝 New Log</h3>
+            
+            <form id="gameForm" onsubmit="submitGame(event)">
+                <div style="margin-bottom:20px;">
+                    <label for="userName" style="display:block; color:#8899a6; margin-bottom:5px; font-size:14px;">Seu Nome:</label>
+                    <input type="text" id="userName" name="userName" maxlength="100" placeholder="Ex: João" required style="width:100%; padding:10px 14px; background:#0d1117; border:1px solid #2a323a; border-radius:8px; color:#e8e8e8; font-size:14px; outline:none; transition:0.2s;">
+                    <small style="color:#6a7a8a; font-size:12px;">Máximo 100 caracteres</small>
+                </div>
+
+                <div style="margin-bottom:20px;">
+                    <label for="gameName" style="display:block; color:#8899a6; margin-bottom:5px; font-size:14px;">Nome do Jogo:</label>
+                    <input type="text" id="gameName" name="gameName" maxlength="30" placeholder="Ex: Elden Ring" required style="width:100%; padding:10px 14px; background:#0d1117; border:1px solid #2a323a; border-radius:8px; color:#e8e8e8; font-size:14px; outline:none; transition:0.2s;">
+                    <small style="color:#6a7a8a; font-size:12px;">Máximo 30 caracteres</small>
+                </div>
+
+                <div style="margin-bottom:20px;">
+                    <label style="display:block; color:#8899a6; margin-bottom:5px; font-size:14px;">Capa do Jogo:</label>
+                    <div id="dropZone" class="drop-zone">
+                        <span class="drop-zone-text">Arrasta uma imagem aqui ou clica para selecionar</span>
+                        <input type="file" id="gameImage" accept="image/*" style="display:none;">
+                    </div>
+                </div>
+
+                <div style="margin-bottom:20px;">
+                    <label for="genre" style="display:block; color:#8899a6; margin-bottom:5px; font-size:14px;">Gênero:</label>
+                    <input type="text" id="genre" name="genre" placeholder="Ex: RPG, Ação, Aventura" style="width:100%; padding:10px 14px; background:#0d1117; border:1px solid #2a323a; border-radius:8px; color:#e8e8e8; font-size:14px; outline:none; transition:0.2s;">
+                </div>
+
+                <div style="margin-bottom:20px;">
+                    <label for="tags" style="display:block; color:#8899a6; margin-bottom:5px; font-size:14px;">Tags:</label>
+                    <input type="text" id="tags" name="tags" placeholder="Ex: difícil, mundo aberto, fantasia" style="width:100%; padding:10px 14px; background:#0d1117; border:1px solid #2a323a; border-radius:8px; color:#e8e8e8; font-size:14px; outline:none; transition:0.2s;">
+                    <small style="color:#6a7a8a; font-size:12px;">Separe as tags por vírgula</small>
+                </div>
+
+                <div style="margin-bottom:20px;">
+                    <label style="display:block; color:#8899a6; margin-bottom:5px; font-size:14px;">Avaliação:</label>
+                    <div class="star-rating" style="display:flex; gap:8px; font-size:32px; cursor:pointer;">
+                        <span class="star" data-value="1" style="color:#2a323a; transition:0.2s;">☆</span>
+                        <span class="star" data-value="2" style="color:#2a323a; transition:0.2s;">☆</span>
+                        <span class="star" data-value="3" style="color:#2a323a; transition:0.2s;">☆</span>
+                        <span class="star" data-value="4" style="color:#2a323a; transition:0.2s;">☆</span>
+                        <span class="star" data-value="5" style="color:#2a323a; transition:0.2s;">☆</span>
+                    </div>
+                    <input type="hidden" id="rating" name="rating" value="0" required>
+                    <small id="ratingText" style="color:#6a7a8a; font-size:12px;">Selecione uma nota</small>
+                </div>
+
+                <div style="margin-bottom:20px;">
+                    <label for="review" style="display:block; color:#8899a6; margin-bottom:5px; font-size:14px;">Sua Análise:</label>
+                    <textarea id="review" name="review" rows="5" placeholder="Escreva sua análise aqui..." style="width:100%; padding:10px 14px; background:#0d1117; border:1px solid #2a323a; border-radius:8px; color:#e8e8e8; font-size:14px; outline:none; transition:0.2s; resize:vertical; font-family:inherit;"></textarea>
+                </div>
+
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <a href="index.html" style="background:#2a323a; color:#e8e8e8; text-decoration:none; padding:12px 24px; border-radius:20px; font-size:14px; transition:0.2s; border:none; cursor:pointer; display:inline-block;">← Voltar</a>
+                    <button type="submit" style="background:linear-gradient(135deg,#f5c842,#f59e42); color:#14181c; border:none; padding:12px 24px; border-radius:20px; font-size:14px; font-weight:600; cursor:pointer; transition:0.2s;">Enviar Análise</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <div class="footer-bottom">
+        <p>&copy; 2026 GameBoxd. Todos os direitos reservados.</p>
+    </div>
+
+    <script>
+        let base64Image = "";
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const stars = document.querySelectorAll('.star');
+            const ratingInput = document.getElementById('rating');
+            const ratingText = document.getElementById('ratingText');
+            
+            const dropZone = document.getElementById('dropZone');
+            const fileInput = document.getElementById('gameImage');
+
+            dropZone.addEventListener('click', () => fileInput.click());
+
+            dropZone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                dropZone.classList.add('drop-zone-over');
+            });
+
+            ['dragleave', 'dragend'].forEach(type => {
+                dropZone.addEventListener(type, () => {
+                    dropZone.classList.remove('drop-zone-over');
+                });
+            });
+
+            dropZone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                dropZone.classList.remove('drop-zone-over');
+                
+                if (e.dataTransfer.files.length) {
+                    fileInput.files = e.dataTransfer.files;
+                    handleImage(e.dataTransfer.files[0]);
+                }
+            });
+
+            fileInput.addEventListener('change', () => {
+                if (fileInput.files.length) {
+                    handleImage(fileInput.files[0]);
+                }
+            });
+
+            function handleImage(file) {
+                if (!file.type.startsWith('image/')) {
+                    alert('Por favor, envie apenas arquivos de imagem!');
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = () => {
+                    base64Image = reader.result;
+                    
+                    dropZone.innerHTML = `
+                        <div class="thumb-preview" style="background-image: url('${base64Image}')"></div>
+                        <span class="drop-zone-text" style="position:absolute; bottom:10px; background:rgba(0,0,0,0.7); padding:4px 10px; border-radius:10px; font-size:12px;">Clique para trocar a imagem</span>
+                    `;
+                };
+            }
+
+            stars.forEach(star => {
+                star.addEventListener('click', function() {
+                    const value = parseInt(this.dataset.value);
+                    ratingInput.value = value;
+                    
+                    stars.forEach((s, index) => {
+                        if (index < value) {
+                            s.textContent = '★';
+                            s.style.color = '#f5c842';
+                        } else {
+                            s.textContent = '☆';
+                            s.style.color = '#2a323a';
+                        }
+                    });
+
+                    const labels = ['', '⭐ - 1 estrela', '⭐⭐ - 2 estrelas', '⭐⭐⭐ - 3 estrelas', '⭐⭐⭐⭐ - 4 estrelas', '⭐⭐⭐⭐⭐ - 5 estrelas'];
+                    ratingText.textContent = labels[value] || 'Selecione uma nota';
+                });
+
+                star.addEventListener('mouseenter', function() {
+                    const value = parseInt(this.dataset.value);
+                    stars.forEach((s, index) => {
+                        if (index < value) {
+                            s.style.color = '#f5c842';
+                        }
+                    });
+                });
+
+                star.addEventListener('mouseleave', function() {
+                    const currentRating = parseInt(ratingInput.value);
+                    stars.forEach((s, index) => {
+                        if (index < currentRating) {
+                            s.style.color = '#f5c842';
+                            s.textContent = '★';
+                        } else {
+                            s.style.color = '#2a323a';
+                            s.textContent = 'textConten' in s ? '☆' : '☆';
+                        }
+                    });
+                });
+            });
+        });
+
+        function submitGame(event) {
+            event.preventDefault();
+            
+            const userName = document.getElementById('userName').value.trim();
+            const gameName = document.getElementById('gameName').value.trim();
+            const genre = document.getElementById('genre').value.trim();
+            const tags = document.getElementById('tags').value.trim();
+            const rating = parseInt(document.getElementById('rating').value);
+            const review = document.getElementById('review').value.trim();
+
+            if (userName === '') {
+                alert('Por favor, digite seu nome!');
+                return;
+            }
+
+            if (gameName === '') {
+                alert('Por favor, digite o nome do jogo!');
+                return;
+            }
+
+            if (rating === 0) {
+                alert('Por favor, selecione uma nota!');
+                return;
+            }
+
+            let games = JSON.parse(localStorage.getItem('games')) || [];
+
+            const newGame = {
+                userName: userName,
+                gameName: gameName,
+                genre: genre,
+                tags: tags,
+                rating: rating,
+                review: review,
+                image: base64Image
+            };
+
+            games.push(newGame);
+            localStorage.setItem('games', JSON.stringify(games));
+
+            alert('Análise enviada com sucesso!');
+            window.location.href = 'index.html';
+        }
+    </script>
+
+    <style>
+        .drop-zone {
+            width: 100%;
+            height: 180px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border: 2px dashed #2a323a;
+            border-radius: 12px;
+            cursor: pointer;
+            background: #0d1117;
+            color: #8899a6;
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .drop-zone:hover, .drop-zone-over {
+            border-color: #f5c842;
+            color: #e8e8e8;
+            background: #14181c;
+        }
+
+        .drop-zone-text {
+            font-size: 14px;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .thumb-preview {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: 1;
+            opacity: 0.8;
+        }
+
+        .star:hover {
+            transform: scale(1.2);
+        }
+
+        .star {
+            transition: all 0.2s ease;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #f5c842 !important;
+        }
+
+        .btn-log:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 6px 25px rgba(245, 200, 66, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .categoria {
+                padding: 16px;
+            }
+        }
+    </style>
+</body>
+</html>
